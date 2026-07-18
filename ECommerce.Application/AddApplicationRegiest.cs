@@ -16,7 +16,9 @@ namespace ECommerce.Application
             // اي كلاس بيتعامل مع ال Profile موجود في ال Assembly 
             services.AddAutoMapper(C => { }, typeof(AddApplicationRegiest).Assembly);
             services.AddScoped<IProductsService, ProductService>();
-
+            services.AddScoped<IBasketService , BasketService>();
+            services.AddScoped<ICacheService, CacheService>();
+            services.AddScoped<IAuthenticationService, AuthenticationServices>();
             return services;
 
         }

@@ -1,4 +1,4 @@
-﻿using ECommerce.Domin.Entities;
+﻿using ECommerce.Domin.Entities.Products;
 using System;
 using System.Collections.Generic;
 using System.Linq;

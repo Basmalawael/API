@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ECommerce.Domin.Entities
+namespace ECommerce.Domin.Entities.Products
 {
     // Can Not Object : abstract 
     public abstract class BaseEntite<TKey>

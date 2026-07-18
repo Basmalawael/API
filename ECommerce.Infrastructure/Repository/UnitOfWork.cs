@@ -1,5 +1,5 @@
 ﻿using ECommerce.Domin.Contracts;
-using ECommerce.Domin.Entities;
+using ECommerce.Domin.Entities.Products;
 using ECommerce.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
