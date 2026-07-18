@@ -1,6 +1,8 @@
-﻿using ECommerce.Application.Common;
+﻿using API.Attribute;
+using ECommerce.Application.Common;
 using ECommerce.Application.Contracts;
-using ECommerce.Application.DTOs;
+using ECommerce.Application.DTOs.Product;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -25,10 +27,12 @@ namespace API.Controllers
 
         //Get :: BasURL /api/Products 
 
+        //  1 Controller  2 IProductService 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts(CancellationToken ct)
+        [RedisCache(90)]
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductqueryParams queryPrams,CancellationToken ct)
         {
-            var result = await _productsService.GetAllProductsAsync(ct);
+            var result = await _productsService.GetAllProductsAsync(queryPrams, ct);
             return ToActionResult(result);
 
         }
@@ -37,6 +41,7 @@ namespace API.Controllers
 
         //Get Product By Id :
         //Get ::BaseURl /api.Products/{id}
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProductById(int id , CancellationToken ct)
         {

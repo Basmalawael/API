@@ -1,4 +1,4 @@
-﻿using ECommerce.Domin.Entities;
+﻿using ECommerce.Domin.Entities.Products;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +15,11 @@ namespace ECommerce.Domin.Contracts
         void Remove(TEntity entity); //Local 
 
         Task<TEntity?> GetByIdAsync(TKey id , CancellationToken ct = default);
+
+        Task<TEntity?> GetByIdAsync(ISpecification<TEntity , TKey> specification, CancellationToken ct = default);
         Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default);
 
+        Task<IReadOnlyList<TEntity>> GetAllAsync( ISpecification<TEntity , TKey> specification,CancellationToken ct = default);
+        Task<int> CountAsync( ISpecification<TEntity , TKey>specification , CancellationToken ct = default);
     }
 }

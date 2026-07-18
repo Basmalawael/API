@@ -1,5 +1,5 @@
 ﻿using ECommerce.Domin.Contracts;
-using ECommerce.Domin.Entities;
+using ECommerce.Domin.Entities.Orders;
 using ECommerce.Domin.Entities.Products;
 using ECommerce.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +45,8 @@ namespace ECommerce.Infrastructure.DataSeeder
 
             await SeedDataIfEmptyAsync<Product, int>(rootPath, "products.json", ct);
 
+            await SeedDataIfEmptyAsync<DelivaryMethod, int>(rootPath, "delivery.json", ct);
+
             var result = await dbContext.SaveChangesAsync(ct);
 
 
@@ -55,6 +57,8 @@ namespace ECommerce.Infrastructure.DataSeeder
             else
                     Console.WriteLine("Failed To Seed Data");
             }
+
+
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message); 

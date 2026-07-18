@@ -1,6 +1,7 @@
 
 using ECommerce.Application;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Services;
 using System.Threading.Tasks;
 
 namespace API
@@ -16,6 +17,9 @@ namespace API
             builder.Services.AddControllers();
             builder.Services.AddInfrastructureService(builder.Configuration);
             builder.Services.AddAppService();
+
+            //builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("JWT"));
+            builder.Services.Configure<JWTSett>(builder.Configuration.GetSection("JWT"));
 
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

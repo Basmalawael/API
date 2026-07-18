@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using ECommerce.Application.DTOs;
+using ECommerce.Application.DTOs.Product;
 using ECommerce.Domin.Entities.Products;
 using System;
 using System.Collections.Generic;
